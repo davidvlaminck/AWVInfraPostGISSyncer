@@ -47,7 +47,7 @@ class BestekUpdater:
         values_string = turn_list_of_lists_into_string(values_array)
 
         insert_query = f"""
-        WITH s (uuid, eDeltaDossiernummer, eDeltaBesteknummer, aannemerNaam, actief) 
+        WITH s (uuid, eDeltaDossiernummer, eDeltaBesteknummer, aannemerNaam, actief)
             AS (VALUES {values_string}),
         t AS (
             SELECT uuid::uuid AS uuid, eDeltaDossiernummer, eDeltaBesteknummer, aannemerNaam, actief
@@ -63,7 +63,7 @@ class BestekUpdater:
         FROM to_insert;"""
 
         update_query = f"""
-        WITH s (uuid, eDeltaDossiernummer, eDeltaBesteknummer, aannemerNaam, actief) 
+        WITH s (uuid, eDeltaDossiernummer, eDeltaBesteknummer, aannemerNaam, actief)
             AS (VALUES {values_string}),
         t AS (
             SELECT uuid::uuid AS uuid, eDeltaDossiernummer, eDeltaBesteknummer, aannemerNaam, actief
